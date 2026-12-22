@@ -1,5 +1,6 @@
 #include "Speed.hpp"
 #include <map>
+#include <stdexcept>
 
 std::map<std::string, float> SPEED_UNITS_MULTIPIERS{
     {"K",1.0 }, //km/h
