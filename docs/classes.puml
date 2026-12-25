@@ -1,0 +1,78 @@
+@startuml
+!pragma layout smetana
+top to bottom direction
+hide empty members
+hide circle
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam ArrowColor #52677D
+skinparam classBorderColor #385775
+skinparam classBackgroundColor #F1F6FC
+skinparam ranksep 46
+skinparam nodesep 18
+
+class NMEAFactory #FFF0CE {
+  {static} +createMessage(sentence)
+}
+class NMEAStandardMessage {
+  +getTalkerID()
+  +getSentenceID()
+  +checksumValidation(sentence)
+}
+class GLLMessage {
+  +status : char
+}
+class RMCMessage {
+  +status : char
+}
+class ZDAMessage
+class VTGMessage {
+  +mode : char
+}
+
+NMEAFactory ..> NMEAStandardMessage : returns shared_ptr
+NMEAStandardMessage <|-- GLLMessage
+NMEAStandardMessage <|-- RMCMessage
+NMEAStandardMessage <|-- ZDAMessage
+NMEAStandardMessage <|-- VTGMessage
+
+class ILocation <<mixin>> #DDF4EE {
+  +getLocation()
+}
+class ITime <<mixin>> #DDF4EE {
+  +getTime()
+}
+class IDate <<mixin>> #DDF4EE {
+  +getDate()
+}
+class ITimezoneOffset <<mixin>> #DDF4EE {
+  +getTimezoneOffset()
+}
+class ISpeed <<mixin>> #DDF4EE {
+  +getSpeed()
+}
+class IMagneticVariation <<mixin>> #DDF4EE {
+  +getMagneticVariation()
+}
+
+GLLMessage --|> ILocation
+GLLMessage --|> ITime
+RMCMessage --|> ILocation
+RMCMessage --|> ITime
+RMCMessage --|> IDate
+RMCMessage --|> ISpeed
+RMCMessage --|> IMagneticVariation
+ZDAMessage --|> ITime
+ZDAMessage --|> IDate
+ZDAMessage --|> ITimezoneOffset
+VTGMessage --|> ISpeed
+VTGMessage --|> IMagneticVariation
+
+ILocation *-- Location
+ITime *-- UTC
+IDate *-- Date
+ITimezoneOffset *-- TimezoneOffset
+ISpeed *-- Speed
+IMagneticVariation *-- MagneticVariation
+@enduml
